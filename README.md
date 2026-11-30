@@ -6,7 +6,7 @@ Configuração pessoal de **Neovim** baseada no **LazyVim**, otimizada para **pe
 - **Mobile**: Flutter / Dart (carregado sob demanda em arquivos `.dart`)
 - **Systems / Desktop**: Rust / Tauri (`rustaceanvim`, `crates.nvim`, schema `tauri.conf.json`)
 - **Geral**: JSON (SchemaStore), Markdown, EditorConfig nativo, diagnóstico inline (`tiny-inline-diagnostic`), Git Blame inline (`gitsigns`), highlight de cores (`nvim-highlight-colors`) e `package-info.nvim`
-- **Tema padrão**: `retrobox` (com `tokyonight` disponível via `<Space>uC`)
+- **Tema padrão**: `retrobox` com **fundo transparente** (com `tokyonight` e `catppuccin` transparentes disponíveis via `<Space>uC`)
 
 ---
 
@@ -94,6 +94,16 @@ Remova o arquivo temporário de healthcheck após validar.
 
 ---
 
+### 5. Fluxo de alterações e sincronização no GitHub (Regra para o Antigravity)
+
+> **Regra obrigatória neste repositório**: sempre que o agente **Antigravity** fizer qualquer alteração nesta configuração do Neovim (`lua/`, `lazyvim.json`, `README.md`, etc.):
+>
+> 1. Valide o carregamento sem erros com `nvim --headless "+lua print('CONFIG_OK')" +qa`.
+> 2. Revise `git status` e `git diff` para garantir que apenas os arquivos pretendidos entrem no commit.
+> 3. Faça `git add`, `git commit` (usando *Conventional Commits*, ex.: `feat:`, `fix:`, `chore:`, `docs:`) e `git push` para o repositório remoto no GitHub (`origin`) automaticamente, sem esperar pedido extra, mantendo a config sincronizada entre máquinas.
+
+---
+
 ## Estrutura da Configuração
 
 - `lazyvim.json` — Extras oficiais habilitados (`formatting.biome`, `lang.typescript`, `lang.tailwind`, `lang.json`, `lang.markdown`, `lang.rust`).
@@ -101,7 +111,7 @@ Remova o arquivo temporário de healthcheck após validar.
 - `lua/config/autocmds.lua` — Auto-save automático em `FocusLost` e `BufLeave`.
 - `lua/config/keymaps.lua` — Ponte suave de atalhos (VS Code → Neovim).
 - `lua/plugins/performance.lua` — Desativa animações/scroll do `snacks.nvim` e ativa `current_line_blame` no `gitsigns.nvim`.
-- `lua/plugins/theme.lua` — Define `retrobox` como tema padrão.
+- `lua/plugins/theme.lua` — Define `retrobox` como tema padrão com fundo transparente (via `ColorScheme`/`VeryLazy`) e transparência nativa para `tokyonight` e `catppuccin`.
 - `lua/plugins/web.lua` — Garante `biome`, `html-lsp`, `css-lsp`, `emmet-language-server` via `mason-org/mason.nvim`, além de `nvim-highlight-colors` e `package-info.nvim`.
 - `lua/plugins/flutter.lua` — `flutter-tools.nvim` carregado apenas em `ft = "dart"`.
 - `lua/plugins/dx.lua` — `tiny-inline-diagnostic.nvim` (estilo Error Lens) com `virtual_text = false` no `nvim-lspconfig` para evitar duplicação.
