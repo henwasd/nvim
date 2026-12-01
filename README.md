@@ -107,10 +107,10 @@ Remova o arquivo temporário de healthcheck após validar.
 ## Estrutura da Configuração
 
 - `lazyvim.json` — Extras oficiais habilitados (`formatting.biome`, `lang.typescript`, `lang.tailwind`, `lang.json`, `lang.markdown`, `lang.rust`).
-- `lua/config/options.lua` — Shell `pwsh` no Windows, `wrap`, `linebreak`, `clipboard = "unnamedplus"`, `relativenumber`, `spelllang = { "en", "pt_br" }`, `editorconfig` e `autoformat`.
-- `lua/config/autocmds.lua` — Auto-save automático em `FocusLost` e `BufLeave`.
-- `lua/config/keymaps.lua` — Ponte suave de atalhos (VS Code → Neovim).
-- `lua/plugins/performance.lua` — Desativa animações/scroll do `snacks.nvim` e ativa `current_line_blame` no `gitsigns.nvim`.
+- `lua/config/options.lua` — Mantém `cmd.exe` como shell interno rápido no Windows, `wrap`, `linebreak`, `relativenumber`, `spelllang = { "en", "pt_br" }`, `editorconfig`, `autoformat`, `clipboard = ""` (clipboard explícito via `<leader>y`/`<leader>p`) e otimizações de renderização (`cursorlineopt = "number"`, `statuscolumn = ""`, `smoothscroll = false`, `snacks_animate = false`, `trouble_lualine = false`).
+- `lua/config/autocmds.lua` — Auto-save não-bloqueante em `FocusLost` e `BufLeave` (ignorando janelas flutuantes).
+- `lua/config/keymaps.lua` — Ponte suave de atalhos (VS Code → Neovim) e cópia/cola explícita no clipboard do sistema (`<leader>y`, `<leader>Y`, `<leader>p`, `<leader>P`).
+- `lua/plugins/performance.lua` — Desativa animações/scroll/`statuscolumn`/`words`/`scope` do `snacks.nvim`, configura `pwsh` no terminal integrado, reduz frequência de refresh do `lualine` e ajusta debounce/delay do `gitsigns.nvim`.
 - `lua/plugins/theme.lua` — Define `retrobox` como tema padrão com fundo transparente (via `ColorScheme`/`VeryLazy`) e transparência nativa para `tokyonight` e `catppuccin`.
 - `lua/plugins/web.lua` — Garante `biome`, `html-lsp`, `css-lsp`, `emmet-language-server` via `mason-org/mason.nvim`, além de `nvim-highlight-colors` e `package-info.nvim`.
 - `lua/plugins/flutter.lua` — `flutter-tools.nvim` carregado apenas em `ft = "dart"`.
@@ -123,6 +123,7 @@ Remova o arquivo temporário de healthcheck após validar.
 | Ação | Atalho Ponte (VS Code) | Atalho LazyVim |
 |---|---|---|
 | Abrir arquivo rápido | `Ctrl+P` / `Ctrl+E` | `<Space><Space>` ou `<Space>ff` |
+| Copiar / colar (clipboard sistema) | — | `<Space>y` / `<Space>p` |
 | Buscar texto no projeto | — | `<Space>sg` |
 | Explorer (`a`, `r`, `d`, `h/j/k/l`) | `a`, `r`, `d`, `h/j/k/l` | `<Space>e` |
 | Alternar abas / buffers | `Alt+1`..`Alt+9`, `Alt+0` | `Shift+H` / `Shift+L` |

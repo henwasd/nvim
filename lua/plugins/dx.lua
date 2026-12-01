@@ -14,6 +14,11 @@ return {
     "rachartier/tiny-inline-diagnostic.nvim",
     event = "LspAttach",
     priority = 1000,
-    opts = {},
+    opts = {
+      transparent_bg = true,
+      options = {
+        throttle = 100,
+      },
+    },
   },
 }

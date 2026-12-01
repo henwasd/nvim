@@ -33,3 +33,9 @@ map("n", "<M-S-o>", function()
     },
   })
 end, { desc = "Organizar imports (Biome/LSP)" })
+
+-- Clipboard do sistema explícito (evita travamentos do win32yank.exe em cada d/x/c/y)
+map({ "n", "v" }, "<leader>y", '"+y', { desc = "Copiar para clipboard do sistema" })
+map("n", "<leader>Y", '"+Y', { desc = "Copiar linha para clipboard do sistema" })
+map({ "n", "v" }, "<leader>p", '"+p', { desc = "Colar do clipboard do sistema" })
+map({ "n", "v" }, "<leader>P", '"+P', { desc = "Colar antes do cursor (clipboard do sistema)" })
